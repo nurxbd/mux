@@ -74,6 +74,3 @@ tsup() {
 
 # Execute the banner function when the terminal opens
 banner
-
-alias kali='proot-distro login knh --user kali'
-alias root='proot-distro login knh'
