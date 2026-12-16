@@ -1,26 +1,29 @@
 # Custom ps1 prompt
-PS1="\[\e[0;32m\]┌──(\[\e[1;32m\]Termu✘㉿nm\[\e[1;31m\]✘\[\e[0m\]\[\e[1;32m\]nur\[\e[0m\]\[\e[0;32m\])-[\[\e[0;33m\]\w\[\e[0;32m\]]\n\[\e[0;32m\]└─► \[\e[0m\]"
+PS1="\[\e[0;32m\]┌──(\[\e[1;36m\]termux㉿nm\[\e[1;31m\]✘\[\e[0m\]\[\e[1;36m\]nur\[\e[0m\]\[\e[0;32m\])-[\[\e[0;33m\]\w\[\e[0;32m\]]\n\[\e[0;32m\]└─► \[\e[0m\]"
 
 banner() {
     clear
-    echo -e "\e[1;34m==================================================\e[0m"
-    echo -e "\e[1;34mToday is:\e[0m \e[1;32m$(date '+%A, %B %d, %Y')\e[0m"
-    echo -e "\e[1;34mTime    :\e[0m \e[1;33m$(date '+%r')\e[0m"
-    echo -e "\e[1;34m==================================================\e[0m"
+    echo -e "\e[1;34m==============================================\e[0m"
+    echo -e "\e[1;34mToday is:\e[0m \e[1;32m$(date '+%A, %B %d, %Y')\e[0m" "\e[1;31mvenom\e[1;34m"
+    echo -e "\e[1;34mTime    :\e[0m \e[1;33m$(date '+%r')\e[0m" "\e[1;32mnethunter >> ヘ(◕◕ヘ)\e[0m"
+    echo -e "\e[1;34m================= \e[1;31mnm✘nur\e[1;34m =====================\e[0m"
 }
 
 theme() {
     clear
-    # --- HIGH CONTRAST COLORFUL HEADER ---
-    echo -e "\e[1;32m  ____   _ ____    __ __  _ ____   _ __   _ _____  \e[0m"
-    echo -e "\e[1;32m |    \\ | |    \\  /  |\\ \\\`/|    \\ | |  | | |     | \e[0m"
-    echo -e "\e[1;32m |     \\| |     \\/   |/   \\|     \\| |  |_| |     \\ \e[0m"
-    echo -e "\e[1;32m |__/\\____|__/\\__/|__/__/\\_|__/\\____|______|__|\\__\\ \e[0m"
-    echo -e "\e[1;34m==================== \e[1;31mnm✘nur\e[1;34m ========================\e[0m"
+printf "\e[0;36m"
+cat << "EOF"
+ ___   _ ___    __ __  _ ___   _ _   _ ____
+|   \ | |   \  /  |\ \`/|   \ | | | | |    |
+|    \| |    \/   |/   \|    \| | |_| |    \
+|_/\____|_/\__/|__/__/\_|_/\____|_____|_|\__\
+EOF
+printf "\e[0m"
+    echo -e "\e[1;34m================= \e[1;31mnm✘nur\e[1;34m =====================\e[0m"
     echo ""
 
     # SEQUENTIAL TYPING TEXT ANIMATION
-    for text in " >> ( ͡° ͜ʖ ͡°) Welcome to me >> author : nm✘nur <<" " >> This system controled by venom ヘ(◕.◕ヘ) <<" " >> Loading dependencies for fix any broken {•_•}"; do
+    for text in " >> ( ͡° ͜ʖ ͡°) Welcome to me > author : nm✘nur <" " >> This system is control by venom ヘ(◕◕ヘ)" " >> Loading dependencies for fix any broken..."; do
 
         # Print the line letter by letter
         for (( i=0; i<${#text}; i++ )); do
@@ -36,16 +39,14 @@ theme() {
     done
 
     # Live Countdown Timer (5 seconds)
-    echo -n "System is fixing in "
-    for i in {5..1}; do
-        echo -n "$i...."
-        sleep 1
-    done
-    echo ""
+    for i in {3..1}; do
+     echo -ne "System Loading in: \e[1;32m$i\e[0m seconds... \r"
+     sleep 1
+  done
 }
 
 # Native Termux update function
-tsu() {
+tsup() {
     # Execute the theme animation before updating
     theme
 
@@ -74,3 +75,5 @@ tsu() {
 # Execute the banner function when the terminal opens
 banner
 
+alias kali='proot-distro login knh --user kali'
+alias root='proot-distro login knh'
