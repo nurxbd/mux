@@ -58,7 +58,7 @@ apt-get clean -y || warning "apt clean skipped."
 
 info "Installing essential packages..."
 pkg install -y \
-    curl wget git proot tar xz-utils \
+    curl wget git proot fakeroot proot-distro tar xz-utils \
     coreutils termux-tools zip unzip \
     openssl findutils grep sed gawk \
     file nano procps
@@ -91,12 +91,12 @@ if [ -f "$HOME/.bashrc" ] || [ -f "$HOME/.termux/font.ttf" ] || [ -f "$HOME/.ter
     fi
 
     if [ -f "$HOME/.termux/font.ttf" ]; then
-        cp "$HOME/.termux/font.ttf" "$BACKUP_DIR/font.ttf.bak"
+        mv "$HOME/.termux/font.ttf" "$BACKUP_DIR/font.ttf.bak"
         info "Backed up existing font.ttf"
     fi
 
     if [ -f "$HOME/.termux/colors.properties" ]; then
-        cp "$HOME/.termux/colors.properties" "$BACKUP_DIR/colors.properties.bak"
+        mv "$HOME/.termux/colors.properties" "$BACKUP_DIR/colors.properties.bak"
         info "Backed up existing colors.properties"
     fi
 
@@ -122,19 +122,19 @@ cd mux
 mkdir -p "$HOME/.termux"
 
 if [ -f "font.ttf" ]; then
-    cp font.ttf "$HOME/.termux/"
+    mv font.ttf "$HOME/.termux/"
 else
     warning "font.ttf not found."
 fi
 
 if [ -f "colors.properties" ]; then
-    cp colors.properties "$HOME/.termux/"
+    mv colors.properties "$HOME/.termux/"
 else
     warning "colors.properties not found."
 fi
 
 if [ -f "bash" ]; then
-    cp bash "$HOME/.bashrc"
+    mv bash "$HOME/.bashrc"
 else
     warning "bash configuration file not found."
 fi
