@@ -145,7 +145,7 @@ command -v termux-reload-settings >/dev/null 2>&1 && termux-reload-settings || t
 # PRE-INSTALLATION ROOTFS PREPARATION
 # ==========================================================
 ROOTFS_NAME="kali-nethunter-rootfs-minimal-arm64.tar.xz"
-SDCARD_ROOTFS="/sdcard/mux/$ROOTFS_NAME"
+SDCARD_ROOTFS="/sdcard/Backups/$ROOTFS_NAME"
 HOME_ROOTFS="$HOME/$ROOTFS_NAME"
 
 info "Checking RootFS image status..."
